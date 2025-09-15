@@ -1,11 +1,11 @@
 import { Col, Row, Input, Button, Select, Tag } from "antd";
-import Todo from "./Todo";
 import { useDispatch, useSelector } from "react-redux";
-import { addTodo } from "../redux/actions";
 import { v4 as uuidv4 } from "uuid";
 import { useState, type ChangeEvent } from "react";
 import { todoRemaningSelector } from "../redux/selectors";
-import type { Priority } from "../redux/slices/TodoSlice";
+import { todoListSlice } from "../redux/slices/TodoSlice";
+import Todo from "./Todo";
+import type { Priority } from "../type";
 
 export default function TodoList() {
   const [todoName, setTodoName] = useState("");
@@ -16,7 +16,7 @@ export default function TodoList() {
 
   const handleAddTodo = () => {
     dispatch(
-      addTodo({
+      todoListSlice.actions.addTodo({
         id: uuidv4(),
         name: todoName,
         compeleted: false,

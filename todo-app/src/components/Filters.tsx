@@ -10,7 +10,7 @@ import {
 } from "antd";
 import { useState } from "react";
 import { useDispatch } from "react-redux";
-import { priorityFilter, searchFilter, statusFilter } from "../redux/actions";
+import { filltersSlice } from "../redux/slices/FillterSlice";
 
 const { Search } = Input;
 
@@ -21,19 +21,19 @@ export default function Filters() {
   const dispatch = useDispatch();
   const handleSearchText = (e: React.ChangeEvent<HTMLInputElement>) => {
     setSearchText(e.target.value);
-    dispatch(searchFilter(e.target.value));
+    dispatch(filltersSlice.actions.searchFilter(e.target.value));
   };
 
   const handleStatus = (e: RadioChangeEvent) => {
     console.log(e.target.value);
     setStatus(e.target.value);
-    dispatch(statusFilter(e.target.value));
+    dispatch(filltersSlice.actions.statusFilter(e.target.value));
   };
 
   const handleFillterPriority = (value: string[]) => {
     console.log(value);
     setFillterPriority(value);
-    dispatch(priorityFilter(value));
+    dispatch(filltersSlice.actions.priorityFilter(value));
   };
 
   return (

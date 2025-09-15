@@ -1,9 +1,8 @@
 import { Row, Tag, Checkbox } from "antd";
 import { useState } from "react";
-import type { Priority } from "../redux/slices/TodoSlice";
 import { useDispatch } from "react-redux";
-import { toggleStatus } from "../redux/actions";
-
+import { todoListSlice } from "../redux/slices/TodoSlice";
+import type { Priority } from "../type";
 const priorityColorMapping = {
   High: "red",
   Medium: "blue",
@@ -23,7 +22,7 @@ export default function Todo({ name, prioriry, compeleted, id }: TodoProps) {
 
   const toggleCheckbox = () => {
     setChecked(!checked);
-    dispatch(toggleStatus(id));
+    dispatch(todoListSlice.actions.toggleStatus(id));
   };
 
   return (
